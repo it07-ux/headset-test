@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทดสอบหูฟังและไมโครโฟน - ศูนย์สอบภาษา</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --success: #188038;
+      --danger: #d93025;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: 0 0 6px 0;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f3f4; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #b3261e; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #137333; }
+
+    .meter-container {
+      width: 100%;
+      height: 18px;
+      background: #e8eaed;
+      border-radius: 9px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34a853 0%, #fbbc04 75%, #ea4335 100%);
+      transition: width 0.05s linear;
+    }
+
+    .status-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #e8eaed;
+      color: var(--muted);
+    }
+    .badge.pass { background: #ceead6; color: #0d652d; }
+    .badge.fail { background: #fad2cf; color: #a50e0e; }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .msg-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .msg-error { background: #fce8e6; color: #c5221f; }
+    .msg-success { background: #e6f4ea; color: #137333; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎧 ทดสอบหูฟังและไมโครโฟน</h1>
+  <div class="subtitle">ระบบตรวจสอบอุปกรณ์ก่อนเริ่มสอบ & บันทึกผลลง Google Sheets</div>
+
+  <!-- 0. ข้อมูลเครื่อง / ที่นั่งสอบ -->
+  <div class="section">
+    <div class="form-grid">
+      <div>
+        <label for="seatNumber">หมายเลขเครื่อง / ที่นั่งสอบ *</label>
+        <input type="text" id="seatNumber" placeholder="เช่น PC-01 หรือ A12">
+      </div>
+      <div>
+        <label for="noteInput">หมายเหตุ (ถ้ามี)</label>
+        <input type="text" id="noteInput" placeholder="เช่น เปลี่ยนหูฟังสำรองแล้ว, เสียงซ่าเล็กน้อย">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. ทดสอบหูฟัง -->
+  <div class="section">
+    <div class="section-title">
+      <span>1. ทดสอบหูฟัง (เสียงออก ซ้าย / ขวา)</span>
+      <span id="spkBadge" class="badge">รอตรวจสอบ</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="playTone(-1)">🔊 เสียงซ้าย (L)</button>
+      <button class="btn-primary" onclick="playTone(1)">🔊 เสียงขวา (R)</button>
+      <button class="btn-outline" onclick="playTone(0)">🔊 ทั้งสองข้าง (Stereo)</button>
+    </div>
+    <div class="status-text" id="spkStatus">กดปุ่มเพื่อฟังเสียงสัญญาณทดสอบ</div>
+
+    <div class="check-row">
+      <span>ผลการเช็กหูฟัง:</span>
+      <div class="btn-group">
+        <button class="btn-success" onclick="setResult('spk', true)">✅ ปกติ</button>
+        <button class="btn-danger" onclick="setResult('spk', false)">❌ มีปัญหา</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ทดสอบไมโครโฟน -->
+  <div class="section">
+    <div class="section-title">
+      <span>2. ทดสอบไมโครโฟน (รับเสียง & อัดเสียงเล่นกลับ)</span>
+      <span id="micBadge" class="badge">รอตรวจสอบ</span>
+    </div>
+
+    <label for="micSelect">เลือกอุปกรณ์ไมโครโฟน:</label>
+    <select id="micSelect" style="margin-bottom: 12px;">
+      <option value="">-- กดเริ่มทดสอบไมค์เพื่อโหลดรายชื่ออุปกรณ์ --</option>
+    </select>
+
+    <div class="btn-group">
+      <button class="btn-primary" id="btnStartMic" onclick="toggleMicTest()">🎤 เริ่มทดสอบไมค์ (Real-time)</button>
+      <button class="btn-outline" id="btnRecord" onclick="recordSample()" disabled>⏺️ อัดเสียง 4 วินาที</button>
+    </div>
+
+    <div class="meter-container">
+      <div class="meter-fill" id="micMeter"></div>
+    </div>
+    <div class="status-text" id="micStatus">ยังไม่ได้เปิดใช้งานไมโครโฟน</div>
+    <div class="msg-box msg-error" id="micError"></div>
+
+    <audio id="playback" controls></audio>
+
+    <div class="check-row">
+      <span>ผลการเช็กไมค์:</span>
+      <div class="btn-group">
+        <button class="btn-success" onclick="setResult('mic', true)">✅ ปกติ</button>
+        <button class="btn-danger" onclick="setResult('mic', false)">❌ มีปัญหา</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ส่วนล่าง: สรุปและบันทึก -->
+  <div class="footer-actions">
+    <span id="summaryText" style="font-weight: 600; font-size: 0.95rem;">สถานะรวม: รอการตรวจสอบ</span>
+    <div class="btn-group">
+      <button class="btn-primary" id="btnSave" onclick="saveToSheet()">💾 บันทึกผลลง Sheets</button>
+      <button class="btn-outline" onclick="resetAll()">🔄 รีเซ็ตเครื่องถัดไป</button>
+    </div>
+  </div>
+  <div class="msg-box" id="saveMsg"></div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVuTTF9OyR93Jb2hBWZbiow5B5emmV0GRghAeA2wwWdXkWZEVAdQ_M6ph6sMdsDEt5Jw/exec';
+
+  let audioCtx;
+  let micStream = null;
+  let analyser = null;
+  let animId = null;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let results = { spk: null, mic: null };
+
+  // 1. เล่นเสียงทดสอบ ซ้าย / ขวา / กลาง
+  function playTone(panValue) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    const panner = audioCtx.createStereoPanner();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(panValue === -1 ? 440 : (panValue === 1 ? 587 : 523), audioCtx.currentTime);
+    panner.pan.setValueAtTime(panValue, audioCtx.currentTime);
+
+    gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+    osc.connect(gainNode);
+    gainNode.connect(panner);
+    panner.connect(audioCtx.destination);
+
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.85);
+
+    const label = panValue === -1 ? 'หูฟังข้างซ้าย (Left)' : (panValue === 1 ? 'หูฟังข้างขวา (Right)' : 'ทั้งสองข้าง (Stereo)');
+    document.getElementById('spkStatus').textContent = `กำลังเล่นเสียงทดสอบที่: ${label}`;
+  }
+
+  // 2. โหลดรายชื่อไมโครโฟน
+  async function loadMicDevices() {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const mics = devices.filter(d => d.kind === 'audioinput');
+      const select = document.getElementById('micSelect');
+      select.innerHTML = '';
+      mics.forEach((mic, idx) => {
+        const opt = document.createElement('option');
+        opt.value = mic.deviceId;
+        opt.textContent = mic.label || `ไมโครโฟน #${idx + 1}`;
+        select.appendChild(opt);
+      });
+    } catch (e) { console.error(e); }
+  }
+
+  // 3. เปิด/ปิดการทดสอบไมค์แบบเรียลไทม์
+  async function toggleMicTest() {
+    const btn = document.getElementById('btnStartMic');
+    const errorBox = document.getElementById('micError');
+    errorBox.style.display = 'none';
+
+    if (micStream) { stopMic(); return; }
+
+    try {
+      const deviceId = document.getElementById('micSelect').value;
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: deviceId ? { deviceId: { exact: deviceId } } : true
+      });
+      await loadMicDevices();
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      function updateMeter() {
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+        const avg = sum / dataArray.length;
+        document.getElementById('micMeter').style.width = Math.min(100, (avg / 60) * 100) + '%';
+        animId = requestAnimationFrame(updateMeter);
+      }
+      updateMeter();
+
+      btn.textContent = '⏹️ หยุดทดสอบไมค์';
+      btn.classList.replace('btn-primary', 'btn-danger');
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('micStatus').textContent = 'กำลังรับเสียง... ลองพูดใส่ไมค์เพื่อดูแถบระดับเสียง';
+    } catch (err) {
+      errorBox.style.display = 'block';
+      errorBox.textContent = 'ไม่สามารถเข้าถึงไมโครโฟนได้: กรุณาอนุญาตสิทธิ์การใช้ไมค์ในเบราว์เซอร์ (หากเปิดใน Google Sites แล้วติดบล็อก แนะนำให้เปิดไฟล์ HTML บนเครื่องโดยตรง)';
+    }
+  }
+
+  function stopMic() {
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (animId) cancelAnimationFrame(animId);
+    document.getElementById('micMeter').style.width = '0%';
+    const btn = document.getElementById('btnStartMic');
+    btn.textContent = '🎤 เริ่มทดสอบไมค์ (Real-time)';
+    btn.classList.replace('btn-danger', 'btn-primary');
+    document.getElementById('btnRecord').disabled = true;
+    document.getElementById('micStatus').textContent = 'หยุดการทดสอบไมโครโฟนแล้ว';
+  }
+
+  // 4. อัดเสียงตัวอย่าง 4 วินาที
+  function recordSample() {
+    if (!micStream) return;
+    const btnRec = document.getElementById('btnRecord');
+    const playback = document.getElementById('playback');
+
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(micStream);
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      playback.src = URL.createObjectURL(blob);
+      playback.style.display = 'block';
+      playback.play();
+      btnRec.disabled = false;
+      btnRec.textContent = '⏺️ อัดเสียง 4 วินาที';
+      document.getElementById('micStatus').textContent = 'บันทึกเสร็จสิ้น กำลังเล่นเสียงกลับ...';
+    };
+
+    mediaRecorder.start();
+    btnRec.disabled = true;
+    let sec = 4;
+    btnRec.textContent = `กำลังอัด... (${sec}s)`;
+    const timer = setInterval(() => {
+      sec--;
+      if (sec > 0) btnRec.textContent = `กำลังอัด... (${sec}s)`;
+      else {
+        clearInterval(timer);
+        if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      }
+    }, 1000);
+  }
+
+  // 5. กำหนดผลการตรวจสอบ
+  function setResult(type, isPass) {
+    results[type] = isPass;
+    const badge = document.getElementById(type === 'spk' ? 'spkBadge' : 'micBadge');
+    badge.className = 'badge ' + (isPass ? 'pass' : 'fail');
+    badge.textContent = isPass ? 'ผ่าน (ปกติ)' : 'ไม่ผ่าน (มีปัญหา)';
+
+    const summary = document.getElementById('summaryText');
+    if (results.spk === true && results.mic === true) {
+      summary.textContent = 'สถานะรวม: ✅ อุปกรณ์พร้อมสอบ';
+      summary.style.color = 'var(--success)';
+    } else if (results.spk === false || results.mic === false) {
+      summary.textContent = 'สถานะรวม: ❌ พบอุปกรณ์มีปัญหา';
+      summary.style.color = 'var(--danger)';
+    } else {
+      summary.textContent = 'สถานะรวม: รอการตรวจสอบให้ครบ';
+      summary.style.color = 'var(--text)';
+    }
+  }
+
+  // 6. บันทึกผลลง Google Sheets
+  async function saveToSheet() {
+    const seat = document.getElementById('seatNumber').value.trim();
+    const note = document.getElementById('noteInput').value.trim();
+    const saveMsg = document.getElementById('saveMsg');
+    const btnSave = document.getElementById('btnSave');
+
+    if (!seat) {
+      saveMsg.className = 'msg-box msg-error';
+      saveMsg.textContent = 'กรุณากรอกหมายเลขเครื่อง / ที่นั่งสอบก่อนบันทึกครับ';
+      saveMsg.style.display = 'block';
+      document.getElementById('seatNumber').focus();
+      return;
+    }
+
+    const spkText = results.spk === true ? 'ผ่าน' : (results.spk === false ? 'ไม่ผ่าน' : 'ไม่ได้ตรวจ');
+    const micText = results.mic === true ? 'ผ่าน' : (results.mic === false ? 'ไม่ผ่าน' : 'ไม่ได้ตรวจ');
+    const summaryText = (results.spk === true && results.mic === true) ? 'พร้อมสอบ'
+      : (results.spk === false || results.mic === false) ? 'มีปัญหา' : 'ตรวจไม่ครบ';
+
+    btnSave.disabled = true;
+    btnSave.textContent = '⏳ กำลังบันทึก...';
+    saveMsg.style.display = 'none';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seat, spk: spkText, mic: micText, summary: summaryText, note })
+      });
+      saveMsg.className = 'msg-box msg-success';
+      saveMsg.textContent = `✅ บันทึกข้อมูลเครื่อง "${seat}" ลง Google Sheets เรียบร้อยแล้ว!`;
+      saveMsg.style.display = 'block';
+    } catch (err) {
+      saveMsg.className = 'msg-box msg-error';
+      saveMsg.textContent = 'เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตหรือ URL ของ Apps Script';
+      saveMsg.style.display = 'block';
+    } finally {
+      btnSave.disabled = false;
+      btnSave.textContent = '💾 บันทึกผลลง Sheets';
+    }
+  }
+
+  // 7. รีเซ็ตทั้งหมด
+  function resetAll() {
+    stopMic();
+    results = { spk: null, mic: null };
+    document.getElementById('seatNumber').value = '';
+    document.getElementById('noteInput').value = '';
+    document.getElementById('spkBadge').className = 'badge';
+    document.getElementById('spkBadge').textContent = 'รอตรวจสอบ';
+    document.getElementById('micBadge').className = 'badge';
+    document.getElementById('micBadge').textContent = 'รอตรวจสอบ';
+    document.getElementById('spkStatus').textContent = 'กดปุ่มเพื่อฟังเสียงสัญญาณทดสอบ';
+    document.getElementById('playback').style.display = 'none';
+    document.getElementById('playback').src = '';
+    document.getElementById('saveMsg').style.display = 'none';
+    document.getElementById('summaryText').textContent = 'สถานะรวม: รอการตรวจสอบ';
+    document.getElementById('summaryText').style.color = 'var(--text)';
+  }
+</script>
+
+</body>
+</html>
